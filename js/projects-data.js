@@ -1,4 +1,4 @@
-/* Solution Blueprints & Service Concepts Across Web, AI Agents, Design & Events */
+/* Solution Blueprints Rendered in Rasa.com Stacked-Stone Editorial Style */
 const RASA_PROJECTS = [
   {
     id: "brand-web-studio",
@@ -30,7 +30,7 @@ const RASA_PROJECTS = [
     category: "design",
     label: "Graphic Design",
     image: "assets/services/service-graphic.jpg",
-    desc: "Complete logo system, typography guidelines, social media templates, and investor-ready presentation visuals."
+    desc: "Complete logo system, typography guidelines, social media templates, and clean presentation visuals."
   },
   {
     id: "knowledge-search",
@@ -50,19 +50,24 @@ const RASA_PROJECTS = [
   }
 ];
 
-function projectCard(project) {
+function projectCard(project, index) {
+  const delay = ((index || 0) % 6) * 80;
   return (
-    '<article class="blueprint-tile reveal" data-project-category="' + project.category + '">' +
+    '<article class="rasa-service-card" style="--reveal-delay:' + delay + 'ms" data-project-category="' + project.category + '">' +
     '<a class="project-card-hit" href="project-detail.html?id=' + encodeURIComponent(project.id) + '" aria-label="View ' + project.title + '">' +
-    '<div class="blueprint-visual">' +
+    '<div class="rasa-card-media-wrap">' +
+    '<div class="rasa-card-media">' +
     '<img src="' + project.image + '" alt="' + project.title + '" loading="lazy">' +
-    '<div class="blueprint-shade"></div>' +
-    '<span class="blueprint-tag">' + project.label + "</span>" +
+    '<span class="rasa-glass-badge">✓ Blueprint</span>' +
     "</div>" +
-    '<div class="blueprint-body">' +
+    "</div>" +
+    '<div class="rasa-card-body">' +
+    '<span class="rasa-card-group">' + project.label + "</span>" +
     "<h3>" + project.title + "</h3>" +
     "<p>" + project.desc + "</p>" +
-    '<span class="aws-tile-link">Inspect solution <span aria-hidden="true">→</span></span>' +
+    '<div class="rasa-card-footer">' +
+    '<span class="rasa-card-link">Inspect solution <span class="rasa-arrow" aria-hidden="true">→</span></span>' +
+    "</div>" +
     "</div></a></article>"
   );
 }
@@ -70,7 +75,22 @@ function projectCard(project) {
 function renderProjects(selector, filter) {
   const target = document.querySelector(selector);
   if (!target) return;
-  target.innerHTML = RASA_PROJECTS.filter(function (project) {
+  const filtered = RASA_PROJECTS.filter(function (project) {
     return !filter || filter === "all" || project.category === filter;
-  }).map(projectCard).join("");
+  });
+  target.innerHTML = filtered.map(function (project, idx) {
+    return projectCard(project, idx);
+  }).join("");
+  if (typeof attachCardInteractions === "function") {
+    attachCardInteractions(target);
+  } else {
+    target.querySelectorAll(".rasa-service-card").forEach(function (c) {
+      c.classList.add("is-visible");
+      c.addEventListener("mousemove", function (e) {
+        const rect = c.getBoundingClientRect();
+        c.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
+        c.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
+      }, { passive: true });
+    });
+  }
 }

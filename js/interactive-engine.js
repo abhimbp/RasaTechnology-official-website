@@ -1,8 +1,8 @@
 /**
  * RASA TECHNOLOGIES — INTERACTIVE ENGINE
  * 1. Hero Service Topology Console
- * 2. AWS-Style Horizontal Peek Showcase Carousel (< 1 / 6 >)
- * 3. Transparent Multi-Service Client Project Cost & Billing Estimator
+ * 2. Rasa.com Stacked-Card Workflow / Services Carousel (01/06 .. 06/06)
+ * 3. Transparent Client Cost & Billing Estimator (INR ₹ default + USD $ switch)
  */
 (function () {
   /* ------------------------------------------------------------------------
@@ -91,157 +91,279 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. AWS-STYLE HORIZONTAL PEEK STORY / SERVICE SHOWCASE CAROUSEL
+     2. RASA.COM STACKED-CARD WORKFLOW / SERVICES CAROUSEL (01/06 .. 06/06)
      ------------------------------------------------------------------------ */
-  const AWS_SLIDES = [
+  const STACK_SLIDES = [
     {
-      badge: "Web Builder & UI",
-      kicker: "RASA WEB STUDIO",
-      title: "High-converting custom websites & interactive web builders engineered to launch fast",
+      title: "Launch with a custom website",
+      uiTitle: "Website Builder & CMS",
+      badge: "✓ Built",
       img: "assets/services/service-website.jpg",
+      flowLeft: "responsive_pages",
+      flowRight: "seo_analytics",
+      prompt: "Build a fast business website with modern UI blocks, lead forms, and CMS control",
+      desc: "Craft clean, high-converting websites tailored to your brand—built mobile-first with custom pages, speed tuning, and zero messy templates.",
       href: "service-detail.html?id=website-builder"
     },
     {
-      badge: "AI Website Agents",
-      kicker: "24/7 CONVERSATIONAL AI",
-      title: "Smart AI chat agents embedded directly inside your website to support customers and book leads",
+      title: "Embed a 24/7 AI agent",
+      uiTitle: "Website AI Concierge",
+      badge: "✓ Active",
       img: "assets/services/service-agents.jpg",
+      flowLeft: "answer_visitor",
+      flowRight: "book_calendar",
+      prompt: "Add an AI assistant to my website that answers questions and books qualified leads",
+      desc: "Put an intelligent chat agent right inside your site. Trained on your services and pricing, it assists visitors around the clock and escalates to humans smoothly.",
       href: "service-detail.html?id=ai-website-agent"
     },
     {
-      badge: "Event Management",
-      kicker: "EVENTS & TICKETING",
-      title: "End-to-end event websites, online ticketing, QR passes, and live venue check-in systems",
-      img: "assets/services/service-events.jpg",
-      href: "service-detail.html?id=event-management"
-    },
-    {
-      badge: "Graphic Designing",
-      kicker: "BRAND & VISUAL IDENTITY",
-      title: "Logos, marketing visuals, pitch decks, and social media design kits crafted to stand out",
+      title: "Shape a memorable brand",
+      uiTitle: "Graphic Design & Identity",
+      badge: "✓ Designed",
       img: "assets/services/service-graphic.jpg",
+      flowLeft: "logo_guidelines",
+      flowRight: "social_creatives",
+      prompt: "Create a cohesive brand identity kit with logos, color system, and ad creatives",
+      desc: "Stand out instantly across web and social with cohesive logo systems, pitch deck layouts, marketing creatives, and clean visual guidelines.",
       href: "service-detail.html?id=graphic-designing"
     },
     {
-      badge: "Artificial Intelligence",
-      kicker: "PRIVATE GEN-AI & RAG",
-      title: "Private enterprise AI assistants grounded securely in your company documents and workflows",
+      title: "Run seamless live events",
+      uiTitle: "Event Management Portal",
+      badge: "✓ Ready",
+      img: "assets/services/service-events.jpg",
+      flowLeft: "ticket_checkout",
+      flowRight: "qr_checkin_pass",
+      prompt: "Launch an event registration site with online ticketing and instant QR guest passes",
+      desc: "Manage ticketing, attendee sign-ups, live speaker schedules, and fast QR door check-in from one unified event portal.",
+      href: "service-detail.html?id=event-management"
+    },
+    {
+      title: "Ground AI in your docs",
+      uiTitle: "Private Enterprise RAG",
+      badge: "✓ Verified",
       img: "assets/services/service-gen-ai.jpg",
+      flowLeft: "search_company_docs",
+      flowRight: "cited_answer",
+      prompt: "Build a private assistant over our PDFs and SOPs with strict source citations",
+      desc: "Keep proprietary company knowledge private while giving teams instant, verifiable answers from internal files and SOPs.",
       href: "service-detail.html?id=generative-ai"
     },
     {
-      badge: "Cloud & Mobile",
-      kicker: "FULL-STACK INFRASTRUCTURE",
-      title: "Cross-platform mobile apps, cloud hosting, and automated pipelines that scale with demand",
+      title: "Scale on cloud & mobile",
+      uiTitle: "Mobile & Cloud Ops",
+      badge: "✓ Deployed",
       img: "assets/services/service-cloud.jpg",
+      flowLeft: "ios_android_app",
+      flowRight: "auto_scale_cloud",
+      prompt: "Ship iOS and Android apps connected to dependable cloud hosting and backups",
+      desc: "Pair native-feel mobile experiences with reliable cloud infrastructure, automated deployments, and continuous monitoring.",
       href: "service-detail.html?id=cloud-platforms"
     }
   ];
 
-  function initAwsCarousel() {
-    const carousel = document.querySelector("#aws-story-carousel");
-    if (!carousel) return;
+  function initRasaStackedCarousel() {
+    const root = document.querySelector("#rasa-velocity-carousel");
+    if (!root) return;
 
-    const track = carousel.querySelector(".aws-carousel-track");
-    if (!track) return;
+    const stickyFrame = root.querySelector(".rasa-sticky-frame");
+    const parallaxBg = root.querySelector(".rasa-parallax-bg");
+    const parallaxRing = root.querySelector(".rasa-parallax-ring");
+    const stackBack = root.querySelector(".rasa-stack-back");
+    const stackMid = root.querySelector(".rasa-stack-mid");
+    const leftCol = root.querySelector(".rasa-carousel-left");
+    const rightCol = root.querySelector(".rasa-carousel-desc");
+    const countEl = root.querySelector("#rasa-step-count");
+    const barsEl = root.querySelector("#rasa-step-bars");
+    const titleEl = root.querySelector("#rasa-carousel-title");
+    const cardEl = root.querySelector("#rasa-stack-card");
+    const descEl = root.querySelector("#rasa-carousel-desc");
+    const linkEl = root.querySelector("#rasa-carousel-link");
+    const prevBtn = root.querySelector("#rasa-prev");
+    const nextBtn = root.querySelector("#rasa-next");
 
-    // Append duplicate lead slides so wrapping moves continuously right-to-left
-    const renderedSlides = AWS_SLIDES.concat(AWS_SLIDES.slice(0, 2));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIdx = -1;
+    let switchTimeout = null;
+    let rafPending = false;
+    let lastLocalOffset = 0;
 
-    track.innerHTML = renderedSlides.map(function (slide, idx) {
-      return (
-        '<article class="aws-slide' + (idx === 0 ? " is-active" : "") + '" data-slide-idx="' + idx + '">' +
-        '<img src="' + slide.img + '" alt="' + slide.title + '" loading="' + (idx < 2 ? "eager" : "lazy") + '">' +
-        '<div class="aws-slide-scrim"></div>' +
-        '<span class="aws-slide-badge">' + slide.badge + "</span>" +
-        '<div class="aws-slide-content">' +
-        '<span class="aws-slide-kicker">' + slide.kicker + "</span>" +
-        "<h3>" + slide.title + "</h3>" +
-        '<a class="aws-slide-arrow" href="' + slide.href + '">Explore service <span aria-hidden="true">→</span></a>' +
-        "</div></article>"
-      );
-    }).join("");
+    if (barsEl) {
+      barsEl.innerHTML = STACK_SLIDES.map(function (s, idx) {
+        return '<button class="rasa-step-dash' + (idx === 0 ? " is-active" : "") + '" type="button" data-rasa-step="' + idx + '" aria-label="Go to service ' + (idx + 1) + ': ' + s.uiTitle + '"></button>';
+      }).join("");
 
-    const slides = Array.from(track.querySelectorAll(".aws-slide"));
-    const realCount = AWS_SLIDES.length;
-    let activeIdx = 0;
-    let autoTimer = null;
-    let isPaused = false;
-
-    function updatePosition(instant) {
-      if (instant) track.style.transition = "none";
-      else track.style.transition = "";
-
-      const normalized = activeIdx % realCount;
-      slides.forEach(function (s, i) {
-        s.classList.toggle("is-active", i === activeIdx || (activeIdx === realCount && i === realCount));
-      });
-
-      const slideEl = slides[activeIdx];
-      if (!slideEl) return;
-      const slideWidth = slideEl.getBoundingClientRect().width;
-      const gap = 24;
-      const offset = activeIdx * (slideWidth + gap);
-      track.style.transform = "translate3d(-" + offset + "px, 0, 0)";
-
-      if (instant) {
-        // Force reflow before re-enabling transitions
-        void track.offsetWidth;
-        track.style.transition = "";
-      }
-
-      if (normalized !== activeIdx && !instant && activeIdx >= realCount) {
-        setTimeout(function () {
-          activeIdx = 0;
-          updatePosition(true);
-        }, 560);
-      }
-    }
-
-    function stepNext() {
-      activeIdx += 1;
-      if (activeIdx > realCount) {
-        activeIdx = 0;
-        updatePosition(true);
-        requestAnimationFrame(function () {
-          activeIdx = 1;
-          updatePosition(false);
+      barsEl.querySelectorAll("[data-rasa-step]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          jumpToSlide(Number(btn.getAttribute("data-rasa-step")));
         });
-        return;
-      }
-      updatePosition(false);
-    }
-
-    function startAutoSlide() {
-      if (autoTimer) clearInterval(autoTimer);
-      autoTimer = setInterval(function () {
-        if (!isPaused && !document.hidden) stepNext();
-      }, 2000);
-    }
-
-    carousel.addEventListener("mouseenter", function () { isPaused = true; });
-    carousel.addEventListener("mouseleave", function () { isPaused = false; });
-
-    slides.forEach(function (slide, idx) {
-      slide.addEventListener("click", function (e) {
-        if (idx !== activeIdx) {
-          e.preventDefault();
-          activeIdx = idx >= realCount ? idx - realCount : idx;
-          updatePosition(false);
-          startAutoSlide();
-        }
       });
-    });
+    }
 
-    window.addEventListener("resize", function () { updatePosition(true); }, { passive: true });
-    requestAnimationFrame(function () {
-      updatePosition(true);
-      startAutoSlide();
-    });
+    function applyCardParallax(localOffset) {
+      if (reduceMotion || !cardEl) return;
+      const cardY = localOffset * -14;
+      const mediaImg = cardEl.querySelector(".rasa-ui-media img");
+      const promptBox = cardEl.querySelector(".rasa-prompt-box");
+
+      if (!cardEl.classList.contains("is-exit-up") && !cardEl.classList.contains("is-exit-down")) {
+        cardEl.style.transform = "translate3d(0, " + cardY.toFixed(1) + "px, 0)";
+      }
+      if (mediaImg) {
+        mediaImg.style.transform = "scale(1.12) translate3d(0, " + (localOffset * -20).toFixed(1) + "px, 0)";
+      }
+      if (promptBox) {
+        promptBox.style.transform = "translate3d(0, " + (localOffset * -26).toFixed(1) + "px, 0)";
+      }
+    }
+
+    function renderCard(slide, direction) {
+      if (!cardEl) return;
+      if (switchTimeout) clearTimeout(switchTimeout);
+
+      const exitClass = direction < 0 ? "is-exit-down" : "is-exit-up";
+      const enterOffset = direction < 0 ? "-18px" : "22px";
+      if (activeIdx !== -1 && !reduceMotion) {
+        cardEl.style.transform = "";
+        cardEl.classList.remove("is-exit-up", "is-exit-down");
+        cardEl.classList.add(exitClass);
+      }
+
+      switchTimeout = setTimeout(function () {
+        cardEl.innerHTML =
+          '<div class="rasa-ui-window">' +
+          '<div class="rasa-ui-header">' +
+          '<span class="rasa-ui-title-pill"><span class="rasa-ui-dot" aria-hidden="true">❖</span> ' + slide.uiTitle + "</span>" +
+          '<span class="rasa-status-mint">' + slide.badge + "</span>" +
+          "</div>" +
+          '<div class="rasa-ui-media"><img src="' + slide.img + '" alt="' + slide.uiTitle + '"></div>' +
+          '<div class="rasa-ui-flow-box">' +
+          '<span class="rasa-ui-chip">' + slide.flowLeft + "</span>" +
+          '<span aria-hidden="true">→</span>' +
+          '<span class="rasa-ui-chip">' + slide.flowRight + "</span>" +
+          "</div>" +
+          "</div>" +
+          '<div class="rasa-prompt-box">' +
+          '<div class="rasa-prompt-text">' + slide.prompt + '<span class="rasa-prompt-cursor" aria-hidden="true"></span></div>' +
+          '<div class="rasa-prompt-actions">' +
+          '<span>+</span>' +
+          '<a class="rasa-prompt-send" href="' + slide.href + '" aria-label="Explore ' + slide.uiTitle + '">↑</a>' +
+          "</div>" +
+          "</div>";
+
+        cardEl.classList.remove("is-exit-up", "is-exit-down");
+        if (!reduceMotion) {
+          cardEl.style.transition = "none";
+          cardEl.style.opacity = "0.5";
+          cardEl.style.transform = "translate3d(0, " + enterOffset + ", 0) scale(0.98)";
+          void cardEl.offsetWidth;
+          cardEl.style.transition = "";
+          cardEl.style.opacity = "1";
+          applyCardParallax(lastLocalOffset);
+        }
+      }, activeIdx === -1 ? 0 : 120);
+    }
+
+    function setSlide(idx) {
+      const clamped = Math.max(0, Math.min(STACK_SLIDES.length - 1, idx));
+      if (clamped === activeIdx) return;
+      const direction = clamped > activeIdx ? 1 : -1;
+      const slide = STACK_SLIDES[clamped];
+
+      renderCard(slide, direction);
+      activeIdx = clamped;
+
+      if (countEl) {
+        countEl.innerHTML = "<strong>" + String(activeIdx + 1).padStart(2, "0") + "</strong>/" + String(STACK_SLIDES.length).padStart(2, "0");
+      }
+      if (barsEl) {
+        barsEl.querySelectorAll(".rasa-step-dash").forEach(function (b, i) {
+          b.classList.toggle("is-active", i === activeIdx);
+        });
+      }
+      if (titleEl) titleEl.textContent = slide.title;
+      if (descEl) descEl.textContent = slide.desc;
+      if (linkEl) linkEl.href = slide.href;
+    }
+
+    function getScrollGeometry() {
+      const header = document.querySelector(".site-header");
+      const headerH = header ? header.offsetHeight : 76;
+      const frameH = stickyFrame ? stickyFrame.offsetHeight : window.innerHeight;
+      const travel = root.offsetHeight - frameH;
+      const startTop = root.getBoundingClientRect().top + window.scrollY - headerH;
+      return { travel: travel, startTop: startTop };
+    }
+
+    function syncSlideToScroll() {
+      rafPending = false;
+      const geom = getScrollGeometry();
+      if (geom.travel <= 80) return;
+
+      const scrolledInto = window.scrollY - geom.startTop;
+      const progress = Math.max(0, Math.min(0.9999, scrolledInto / geom.travel));
+      const exactStep = progress * STACK_SLIDES.length;
+      const targetIdx = Math.floor(exactStep);
+      const localProgress = exactStep - targetIdx; // 0..1 within active slide
+      const localOffset = localProgress - 0.5;   // -0.5..+0.5 for balanced parallax
+      lastLocalOffset = localOffset;
+
+      setSlide(targetIdx);
+
+      if (!reduceMotion) {
+        // Different speeds for background, mid-stack, columns & foreground
+        if (parallaxBg) {
+          parallaxBg.style.transform = "translate3d(0, " + ((progress - 0.5) * -95).toFixed(1) + "px, 0)";
+        }
+        if (parallaxRing) {
+          parallaxRing.style.transform =
+            "translate3d(0, " + ((progress - 0.5) * 110).toFixed(1) + "px, 0) rotate(" + (progress * 28).toFixed(1) + "deg)";
+        }
+        if (stackBack) {
+          stackBack.style.transform = "translate3d(-50%, " + (localOffset * 18).toFixed(1) + "px, 0) scale(" + (0.98 + localProgress * 0.03).toFixed(3) + ")";
+        }
+        if (stackMid) {
+          stackMid.style.transform = "translate3d(-50%, " + (localOffset * 10).toFixed(1) + "px, 0) scale(" + (0.99 + localProgress * 0.02).toFixed(3) + ")";
+        }
+        if (leftCol) {
+          leftCol.style.transform = "translate3d(0, " + (localOffset * 16).toFixed(1) + "px, 0)";
+        }
+        if (rightCol) {
+          rightCol.style.transform = "translate3d(0, " + (localOffset * -18).toFixed(1) + "px, 0)";
+        }
+        applyCardParallax(localOffset);
+      }
+    }
+
+    function jumpToSlide(idx) {
+      const target = (idx + STACK_SLIDES.length) % STACK_SLIDES.length;
+      const geom = getScrollGeometry();
+      if (geom.travel > 80) {
+        const targetY = geom.startTop + ((target + 0.15) / STACK_SLIDES.length) * geom.travel;
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      } else {
+        setSlide(target);
+      }
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(syncSlideToScroll);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", syncSlideToScroll, { passive: true });
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { jumpToSlide(activeIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { jumpToSlide(activeIdx + 1); });
+
+    setSlide(0);
+    syncSlideToScroll();
   }
 
   /* ------------------------------------------------------------------------
-     3. CLIENT PROJECT COST & TRANSPARENT BILLING ESTIMATOR
+     3. CLIENT PROJECT COST & TRANSPARENT BILLING ESTIMATOR (INR DEFAULT + USD)
      ------------------------------------------------------------------------ */
   const PRICED_SERVICES = [
     { id: "website-builder", name: "Website Builder", sub: "Responsive site & CMS", inr: [25000, 65000], usd: [800, 1800], weeks: 2 },
@@ -255,9 +377,9 @@
   ];
 
   const TIERS = {
-    starter: { label: "Starter Package", mult: 0.85, desc: "Clean essentials to launch fast" },
-    growth: { label: "Business Growth", mult: 1.0, desc: "Custom UI, integrations & QA" },
-    enterprise: { label: "Enterprise Custom", mult: 1.45, desc: "Dedicated architecture & SLA" }
+    starter: { label: "Starter Package", mult: 0.85 },
+    growth: { label: "Business Growth", mult: 1.0 },
+    enterprise: { label: "Enterprise Custom", mult: 1.45 }
   };
 
   const SPEEDS = {
@@ -411,9 +533,42 @@
     recalculate();
   }
 
+  /* ------------------------------------------------------------------------
+     4. CONTINUOUS HORIZONTAL STAGGERED MARQUEE STRIP ("What building looks like")
+     ------------------------------------------------------------------------ */
+  const MARQUEE_CARDS = [
+    { brand: "Web Studio", tag: "WEB BUILDER", pastel: "pastel-mint", stat: "2–3 Wks", label: "Custom responsive website launch" },
+    { brand: "AI Concierge", tag: "WEBSITE AI", pastel: "pastel-lavender", stat: "24/7", label: "Visitor chat & lead capture active" },
+    { brand: "Event Hub", tag: "EVENTS & QR", pastel: "pastel-butter", stat: "QR Pass", label: "Ticketing & instant venue check-in" },
+    { brand: "Brand Craft", tag: "GRAPHIC DESIGN", pastel: "pastel-peach", stat: "100% IP", label: "Full editable brand & social kits" },
+    { brand: "Private RAG", tag: "ENTERPRISE AI", pastel: "pastel-sky", stat: "0 Egress", label: "Source-cited internal doc answers" },
+    { brand: "Cloud Core", tag: "DEVOPS & APPS", pastel: "pastel-rose", stat: "99.9%", label: "Target hosting & mobile reliability" }
+  ];
+
+  function initContinuousMarquee() {
+    const track = document.querySelector("#rasa-marquee-track");
+    if (!track) return;
+
+    const doubled = MARQUEE_CARDS.concat(MARQUEE_CARDS);
+    track.innerHTML = doubled.map(function (c) {
+      return (
+        '<article class="rasa-marquee-card">' +
+        '<div class="rasa-marquee-top">' +
+        '<span class="rasa-marquee-brand">✦ ' + c.brand + "</span>" +
+        '<span class="rasa-pastel-pill ' + c.pastel + '">' + c.tag + "</span>" +
+        "</div>" +
+        "<div>" +
+        '<div class="rasa-marquee-stat">' + c.stat + "</div>" +
+        '<p class="rasa-marquee-label">' + c.label + "</p>" +
+        "</div></article>"
+      );
+    }).join("");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHeroConsole();
-    initAwsCarousel();
+    initRasaStackedCarousel();
+    initContinuousMarquee();
     initPricingEstimator();
   });
 })();

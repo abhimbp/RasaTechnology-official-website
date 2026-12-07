@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070a12">
+  <meta name="theme-color" content="#111110">
   <meta name="description" content="Rasa Technologies builds custom websites, AI website agents, graphic design systems, event management portals, and cloud software.">
   <title>Rasa Technologies — Websites, AI Agents, Design &amp; Digital Platforms</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://videos.pexels.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -26,12 +25,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Rasa Technologies home">
-        <svg class="brand-mark-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <polygon points="50,5 92,28 92,72 50,95 8,72 8,28" stroke="currentColor" stroke-width="3" opacity="0.45"/>
-          <path d="M32 25v50m0-50h19c12 0 20 6 20 16S63 57 51 57H32m18 0 22 18" stroke="#00e5ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>rasa<span class="brand-dot">.</span></span>
-        <span class="brand-badge">STUDIO</span>
+        <img class="brand-logo-img" src="assets/logo.svg" alt="Rasa Technologies">
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
         <span></span><span></span>
@@ -48,18 +42,17 @@
   </header>
 
   <main id="main">
-    <!-- HERO SECTION + LIVE SERVICE TOPOLOGY CONSOLE -->
+    <!-- CHARCOAL EDITORIAL HERO + LIVE SERVICE CONSOLE -->
     <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="hero-status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>WEBSITES · AI AGENTS · BRAND DESIGN · EVENT TECH</span>
           </div>
-          <h1>Modern digital products <span class="text-accent">built for growth.</span></h1>
+          <h1>Digital craft that <span class="text-accent">ships on time.</span></h1>
           <p class="hero-lede">
-            From high-converting custom websites and 24/7 embedded AI chat agents to event management portals and graphic design—everything your business needs to launch cleanly and scale fast.
+            From high-converting custom websites and 24/7 embedded AI chat agents to event management portals and graphic design—built cohesively under one roof with transparent milestone pricing.
           </p>
           <div class="button-row">
             <a class="button button-primary" href="services.html">Try Our Services <span aria-hidden="true">↗</span></a>
@@ -75,17 +68,16 @@
               <span>Typical launch turnaround</span>
             </div>
             <div class="hero-metric">
-              <strong>Fixed Milestones</strong>
-              <span>Transparent 40 / 30 / 30 billing</span>
+              <strong>40 / 30 / 30</strong>
+              <span>Clear milestone billing</span>
             </div>
           </div>
         </div>
 
-        <!-- Live Interactive Console -->
         <div class="command-console reveal reveal-delay" id="hero-command-console">
           <div class="console-topbar">
             <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="console-title">RASA_STUDIO // SERVICE_PREVIEW</span>
+            <span class="console-title">RASA_TECHNOLOGIES // PREVIEW</span>
             <span class="console-live-tag"><span class="pulse-dot" aria-hidden="true"></span> READY</span>
           </div>
           <div class="console-tabs" role="tablist" aria-label="Interactive service previews">
@@ -109,50 +101,96 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-rule container">
-        <span>Scroll to explore featured services &amp; live pricing</span>
-        <span class="rule-line"></span>
-        <span>SERVICES · 01 — 10</span>
+    <!-- RASA.COM SCROLL-PINNED STACKED-CARD WORKFLOW / SERVICES CAROUSEL -->
+    <section class="rasa-workflow-band" id="rasa-velocity-carousel">
+      <div class="rasa-sticky-frame">
+        <div class="rasa-parallax-bg" aria-hidden="true"></div>
+        <div class="rasa-parallax-ring" aria-hidden="true"></div>
+        <div class="container">
+          <div class="rasa-workflow-head reveal">
+            <span class="rasa-workflow-kicker">SERVICE WORKFLOW</span>
+            <h2>Meet your new velocity layer</h2>
+          </div>
+
+          <div class="rasa-carousel-grid">
+            <!-- Left: Step Counter + Dash Bars + Title -->
+            <div class="rasa-carousel-left">
+              <div class="rasa-step-count" id="rasa-step-count"><strong>01</strong>/06</div>
+              <div class="rasa-step-bars" id="rasa-step-bars"></div>
+              <h3 class="rasa-carousel-title" id="rasa-carousel-title">Launch with a custom website</h3>
+              <div class="rasa-carousel-arrows">
+                <button class="rasa-arrow-circle" id="rasa-prev" type="button" aria-label="Previous service">‹</button>
+                <button class="rasa-arrow-circle" id="rasa-next" type="button" aria-label="Next service">›</button>
+              </div>
+            </div>
+
+            <!-- Center: Layered Stacked Card Deck with Parallax Layers -->
+            <div class="rasa-stack-wrap">
+              <div class="rasa-stack-layer rasa-stack-back" aria-hidden="true"></div>
+              <div class="rasa-stack-layer rasa-stack-mid" aria-hidden="true"></div>
+              <div class="rasa-stack-card" id="rasa-stack-card"></div>
+            </div>
+
+            <!-- Right: Copy & Explore Link -->
+            <div class="rasa-carousel-desc">
+              <p id="rasa-carousel-desc">
+                Craft clean, high-converting websites tailored to your brand—built mobile-first with custom pages, speed tuning, and zero messy templates.
+              </p>
+              <a class="rasa-text-link" id="rasa-carousel-link" href="service-detail.html?id=website-builder">
+                Explore this service <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- AWS-STYLE FULL-BLEED PEEK SERVICE SHOWCASE CAROUSEL -->
-    <section class="aws-carousel-band" id="aws-story-carousel">
-      <div class="container aws-carousel-header reveal">
-        <p>Join forward-thinking teams turning ideas into real-world digital products — from custom website builders and embedded AI agents to event platforms and brand design.</p>
-        <a class="text-link" href="services.html" style="white-space:nowrap;">View all services <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="aws-carousel-viewport">
-        <div class="aws-carousel-track"></div>
-      </div>
-    </section>
-
-    <!-- AWS-STYLE TABBED CAPABILITY EXPLORER -->
-    <section class="section section-light">
+    <!-- RASA SERVICES & AI WORKFLOWS CAROUSEL SECTION -->
+    <section class="section section-parchment" style="padding-top: 24px; border-top: 1px solid var(--line-light);">
       <div class="container">
         <div class="section-heading section-heading-row reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-mark"></span> Service Categories</p>
-            <h2>Everything you need.<br><span class="text-accent">Built under one roof.</span></h2>
+            <h2>Everything you build.<br><span class="text-accent">All in one place.</span></h2>
           </div>
-          <p>Browse our practical business services and advanced AI modules by category—no bloated agencies required.</p>
+          <p>Browse business services and AI workflows across websites, embedded chat agents, graphic design, events, and cloud engineering.</p>
         </div>
-        <div id="aws-capabilities-hub"></div>
+      </div>
+      <div id="aws-capabilities-hub"></div>
+      <div class="container">
         <div class="section-link-row">
-          <a class="text-link" href="services.html">Explore full 10-service directory <span aria-hidden="true">↗</span></a>
+          <a class="rasa-text-link" href="services.html">View complete 10-service directory <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- TRANSPARENT MULTI-SERVICE PRICING & BILLING ESTIMATOR -->
-    <section class="section section-elevated" id="pricing-section">
+    <!-- CONTINUOUSLY MOVING STAGGERED SHOWCASE MARQUEE (MATCHING RASA.COM) -->
+    <section class="rasa-marquee-band" id="rasa-highlights-marquee">
+      <div class="container">
+        <div class="rasa-marquee-head reveal">
+          <span class="rasa-workflow-kicker">PLATFORM OUTCOMES &amp; SPECS</span>
+          <h2>What building with Rasa looks like</h2>
+        </div>
+      </div>
+
+      <div class="rasa-marquee-viewport">
+        <div class="rasa-marquee-track" id="rasa-marquee-track"></div>
+      </div>
+
+      <p class="rasa-marquee-quote reveal">
+        “One unified studio &amp; engineering stack—combining custom websites, 24/7 AI chat assistants, brand graphic design, and seamless event systems.”
+      </p>
+    </section>
+
+    <!-- CLIENT PRICING & TRANSPARENT BILLING ESTIMATOR (CHARCOAL BAND) -->
+    <section class="section section-charcoal" id="pricing-section">
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow"><span class="eyebrow-mark"></span> Transparent Project Pricing</p>
-          <h2>Select your services.<br><span class="text-accent">See your exact estimate.</span></h2>
-          <p>Click one or more services below to build your custom scope, inspect what is included, and see exactly how we structure client billing.</p>
+          <h2>Select your services.<br><span class="text-accent">See your estimate.</span></h2>
+          <p>Add one or multiple services below to calculate your custom quote, timeline, and fixed milestone billing schedule.</p>
         </div>
 
         <div class="estimator-shell reveal" id="client-pricing-estimator">
@@ -163,7 +201,7 @@
             </div>
 
             <div>
-              <span class="estimator-step-label">2. Select Quality &amp; Customization Tier</span>
+              <span class="estimator-step-label">2. Select Package Tier</span>
               <div class="estimator-tier-grid">
                 <button class="estimator-tier-btn" type="button" data-est-tier="starter">
                   <strong>Starter Package</strong>
@@ -181,7 +219,7 @@
             </div>
 
             <div>
-              <span class="estimator-step-label">3. Delivery Timeline</span>
+              <span class="estimator-step-label">3. Delivery Schedule</span>
               <div class="estimator-tier-grid" style="grid-template-columns:1fr 1fr;">
                 <button class="estimator-tier-btn is-selected" type="button" data-est-speed="standard">
                   <strong>Standard Schedule</strong>
@@ -220,15 +258,15 @@
                 <a class="button button-primary" href="contact.html" style="flex:1;">Book Free Scope Call <span aria-hidden="true">↗</span></a>
                 <button class="button button-quiet" type="button" id="estimator-copy-btn">Copy Estimate</button>
               </div>
-              <p class="estimator-note" id="estimator-copy-status">Final fixed quote is locked in writing after a 20-minute requirements call.</p>
+              <p class="estimator-note" id="estimator-copy-status">Final fixed quote is confirmed in writing after a 20-minute scope call.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WHY TEAMS WORK WITH RASA (OPEN COLUMNS, ZERO BOXES) -->
-    <section class="section section-light">
+    <!-- WHY TEAMS CHOOSE RASA + WORK EXAMPLES ON PARCHMENT -->
+    <section class="section section-parchment">
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow"><span class="eyebrow-mark"></span> Why Choose Rasa</p>
@@ -238,80 +276,26 @@
 
         <div class="moat-grid">
           <article class="moat-card reveal">
-            <span class="moat-index">01 // ONE CREATIVE &amp; TECH PARTNER</span>
+            <span class="moat-index">01 // ONE PARTNER</span>
             <h3>Design + Code + AI Unified</h3>
-            <p>Stop coordinating separate freelancers for graphic design, web development, and AI bots. We design the brand look, build the site, and wire the AI workflows as one seamless system.</p>
-            <div class="moat-proof">Consistent visuals across web, print &amp; AI</div>
+            <p>Stop coordinating separate freelancers for graphic design, web development, and AI bots. We build the identity, site, and automation together.</p>
+            <div class="moat-proof">Consistent craft across web &amp; print</div>
           </article>
 
           <article class="moat-card reveal reveal-delay">
             <span class="moat-index">02 // MILESTONE CLARITY</span>
-            <h3>Fixed Quotes Before We Start</h3>
-            <p>You approve every visual concept and staging link at each milestone before moving forward—with transparent scope and 100% source code ownership at handover.</p>
-            <div class="moat-proof">Zero hidden fees or vendor lock-in</div>
+            <h3>Fixed Quotes Upfront</h3>
+            <p>Approve every visual concept and staging link at each milestone before moving forward—with 100% ownership at launch.</p>
+            <div class="moat-proof">Zero hidden fees or lock-in</div>
           </article>
 
           <article class="moat-card reveal">
-            <span class="moat-index">03 // PRACTICAL BUSINESS ROI</span>
+            <span class="moat-index">03 // REAL UTILITY</span>
             <h3>Built to Convert &amp; Automate</h3>
-            <p>From 24/7 website AI assistants capturing leads while you sleep to frictionless QR event check-ins, every feature exists to save manual work or drive revenue.</p>
-            <div class="moat-proof">Fast launch in 1 to 4 weeks</div>
+            <p>From 24/7 website AI assistants capturing leads while you sleep to QR event check-ins, every tool saves real hours.</p>
+            <div class="moat-proof">Launch in 1 to 4 weeks</div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- AMBIENT NETWORK FILM -->
-    <section class="section section-dark media-section">
-      <div class="container media-grid">
-        <div class="media-copy reveal">
-          <p class="eyebrow eyebrow-light">Connected Experience</p>
-          <h2>Great design meets<br><span class="text-accent">dependable engineering.</span></h2>
-          <p>Whether launching a brand-new website, automating customer chats with an AI agent, or hosting a thousand-person summit, clean architecture keeps everything running smoothly.</p>
-          <p class="media-credit">Ambient visual by Nicola Narracci via <a href="https://www.pexels.com/video/vibrant-abstract-3d-network-animation-36251991/" target="_blank" rel="noreferrer">Pexels</a>.</p>
-        </div>
-        <div class="video-card reveal reveal-delay" id="video-card">
-          <div class="video-poster">
-            <video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="assets/services/service-gen-ai.jpg" aria-label="Ambient abstract network animation">
-              <source src="https://videos.pexels.com/video-files/36251991/15373876_1920_1080_30fps.mp4" type="video/mp4">
-            </video>
-            <div class="video-wash"></div>
-            <span class="video-duration">RASA DIGITAL SYSTEMS</span>
-          </div>
-          <p class="video-caption">Seamless web, design &amp; automation <span aria-hidden="true">↗</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOLUTION BLUEPRINTS -->
-    <section class="section section-light">
-      <div class="container">
-        <div class="section-heading section-heading-row reveal">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-mark"></span> Ready-to-Customize Solutions</p>
-            <h2>Sample <span class="text-accent">work &amp; concepts.</span></h2>
-          </div>
-          <p>Explore examples of website builds, embedded AI concierge agents, event portals, and complete graphic brand kits.</p>
-        </div>
-        <div class="project-grid" id="home-projects-grid"></div>
-        <div class="section-link-row">
-          <a class="text-link" href="projects.html">Explore all examples <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="section cta-section">
-      <div class="container cta-panel reveal">
-        <div>
-          <p class="eyebrow">Ready to Launch?</p>
-          <h2>Let’s build your website,<br><span class="text-accent">brand &amp; AI tools today.</span></h2>
-        </div>
-        <div class="button-row">
-          <a class="button button-light" href="contact.html">Start a Project <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="#pricing-section" style="color:#ffffff;border-color:rgba(255,255,255,0.35);">Calculate Price</a>
-        </div>
-        <span class="cta-spark" aria-hidden="true">✳</span>
       </div>
     </section>
   </main>
@@ -319,7 +303,7 @@
   <footer class="site-footer">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><span>rasa<span class="brand-dot">.</span></span></a>
+        <a class="brand" href="index.html" aria-label="Rasa Technologies home"><img class="brand-logo-img brand-logo-footer" src="assets/logo.svg" alt="Rasa Technologies"></a>
         <p>Websites, AI website agents, graphic design, event platforms, and dependable cloud systems.</p>
       </div>
       <div class="footer-column">
@@ -330,7 +314,7 @@
       </div>
       <div class="footer-column">
         <span class="footer-label">Company</span>
-        <a href="about.html">About Studio</a>
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
         <a href="mailto:contact@rasatech.ai">contact@rasatech.ai</a>
       </div>
